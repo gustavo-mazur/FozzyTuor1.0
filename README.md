@@ -1,86 +1,56 @@
-# FozzyTour 🌎✨
+# Fozzytour
 
-Welcome to **FozzyTour**, a modern, responsive, and interactive website designed to offer personalized travel experiences in Foz do Iguaçu, Brazil.
-This project is focused on delivering an elegant user interface, smooth animations, and seamless navigation to showcase the best tourist attractions and tours available.
+> Landing page do Fozzytour, um guia turístico virtual 24 horas para Foz do Iguaçu, pensado para levar o visitante a conversar com o "Fozzy" pelo WhatsApp, em cinco idiomas.
 
-🚀 Features
+![Fozzy, mascote do Fozzytour: uma arara azul de chapéu de safári e camiseta com o nome Fozzytour](./public/fozzy.png)
 
-- 🌍 **Multilingual Support** (i18n ready)
-- 🎨 **Fully Responsive Design** — works perfectly on desktop, tablet, and mobile
-- 🏞️ **Showcase of Popular Destinations and Routes**
-- 💡 **Modern UI with Smooth Animations** using Framer Motion
-- 🌗 **Dark/Light Theme Toggle** powered by Tailwind CSS and ThemeProvider
-- 💬 **Floating WhatsApp Button** for instant customer contact
-- ⚡ **Optimized Performance** with Next.js and Image Optimization
-- 🔥 **Attractive Call to Action (CTA)** sections to boost conversions
+**2º lugar no hackaTuor.**
 
-🛠️ Tech Stack
+## Contexto
 
-- **Framework:** [Next.js 14](https://nextjs.org/)
-- **Language:** TypeScript
-- **Styling:** Tailwind CSS
-- **Animations:** Framer Motion
-- **Icons:** Lucide React
-- **Internationalization:** i18n (using `next-intl`)
-- **Design Approach:** Mobile-first, fully responsive, accessible
+O serviço funciona assim, segundo a própria página: o visitante manda uma mensagem no WhatsApp, o Fozzy entende o perfil de viagem e responde com dicas, roteiros e ajuda personalizada, a qualquer hora. Esta landing page apresenta esse serviço e leva o visitante à conversa. Foi construída no hackaTuor.
 
-📦 Installation
+## O que a página tem
 
-1️⃣ Clone the repository:
+- **Cinco idiomas** (português, inglês, espanhol, francês e chinês), com detecção do idioma do navegador e seletor na barra superior.
+- **Seções:** hero, como funciona (3 passos), benefícios, experiências (Cataratas do Iguaçu, Usina de Itaipu e Mercado Municipal), roteiros populares e chamada final.
+- **Botão de WhatsApp** fixo no canto da tela e nos botões de ação.
+- **Animações** de entrada e microinterações com Framer Motion, e layout responsivo.
 
-// git clone https://github.com/GUSTAVOHOOO/FozzyTuor1.0.git
+Preços e roteiros são texto fixo da página, sem integração com sistema de reservas.
 
-2️⃣ Navigate to the project folder:
+## Stack
 
-// cd FozzyTuor1.0
+| Tecnologia | Uso |
+|---|---|
+| Next.js 15 (App Router) e React 19 | Páginas e roteamento |
+| Tailwind CSS e componentes Radix (padrão shadcn/ui) | Estilo e componentes de interface |
+| i18next, react-i18next e detector de idioma | Tradução nos cinco idiomas (`locales/` e `utils/i18n.ts`) |
+| Framer Motion | Animações |
 
-3️⃣ Install dependencies:
+## Como rodar
 
-// npm install
+Requer Node.js 18.18 ou mais novo (exigência do Next.js 15).
 
-4️⃣ Run the development server:
+```bash
+git clone https://github.com/gustavo-mazur/FozzyTuor1.0.git
+cd FozzyTuor1.0
+npm install
+npm run dev     # http://localhost:3000
+```
 
-//npm run dev
-  Open http://localhost:3000 with your browser to see the result.
+Build de produção: `npm run build` e `npm start`. O número do botão de WhatsApp fica em `utils/whatsapp.ts`; no código versionado ele é um marcador, então o botão ainda não abre uma conversa real.
 
-🔧 Build for production:
+## Limitações
 
-npm run build
-npm start
+- O botão de WhatsApp não aponta para um número real (veja acima).
+- Não há demo publicada.
+- `next.config.mjs` ignora erros de TypeScript e de ESLint no build.
 
-📁 Folder Structure
+## Créditos
 
-/public         → Static assets (images, icons)
-/components     → Reusable UI components (e.g., buttons, navbar, footer)
-/app            → Next.js App Router structure
-/styles         → Global styles (Tailwind and custom CSS)
-/lib            → Utility functions and helpers
+Desenvolvimento: Gustavo Romagnoli Mazur ([gustavo-mazur](https://github.com/gustavo-mazur)).
 
+## Licença
 
-🌟 Roadmap:
-
- -Add booking system integration
-
- -Improve SEO optimization
-
- -Add blog or articles section about Foz do Iguaçu
-
- -Implement more payment and contact options
-
- -Deploy to Vercel or similar hosting platform
-
-🤝 Contributing
-Pull requests are welcome! For major changes, please open an issue first to discuss what you would like to change.
-
-👨‍💻 Developed By
-Gustavohooo
-→ LinkedIn : www.linkedin.com/in/gustavo-mazur-a55863325
-→ Instagram : gusta_mazur
-
-
-⚠️ License and Usage
-
-This project is protected by copyright laws. You are not allowed to copy, reproduce, modify, distribute, or use any part of this website, including its design, code, or content, without explicit written permission from the author.
-
-Copying or cloning this website is a violation of intellectual property laws and will be subject to legal action.
-
+Este projeto está sob a licença [MIT](LICENSE.txt).
